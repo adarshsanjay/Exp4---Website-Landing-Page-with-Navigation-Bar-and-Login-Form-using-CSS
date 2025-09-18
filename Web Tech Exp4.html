@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landing Page</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f0f0f0;
+    }
+
+    /* Navigation Bar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 40px;
+      z-index: 1000;
+    }
+
+    .navbar img {
+      height: 40px;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    .navbar ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 12px;
+      transition: 0.3s;
+    }
+
+    .navbar ul li a:hover {
+      background: white;
+      color: black;
+      border-radius: 5px;
+    }
+
+    /* Sections */
+    section {
+      min-height: 100vh;
+      padding: 80px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: 2rem;
+      color: #333;
+    }
+
+    /* Home (Login Form) */
+    .container {
+      display: flex;
+      height: 100vh;
+      align-items: center;
+      justify-content: center;
+      background: url("https://images.unsplash.com/photo-1519389950473-47ba0277781c") no-repeat center center/cover;
+    }
+
+    .login-box {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 15px;
+      width: 300px;
+      box-shadow: 0px 8px 20px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+
+    .login-box input[type="text"],
+    .login-box input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .login-box input:focus {
+      border-color: #009688;
+      box-shadow: 0 0 8px rgba(0,150,136,0.6);
+    }
+
+    .login-box .remember {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 10px;
+      background: #009688;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .login-box button:hover {
+      background: #00796b;
+    }
+
+    /* Services */
+    .services {
+      background: #e0f7fa;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-container {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 250px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    /* Products */
+    .products {
+      background: #ede7f6;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+      width: 80%;
+    }
+    .product {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    /* Career */
+    .career {
+      background: #fff3e0;
+    }
+    .job-list {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 60%;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    .job-list ul {
+      list-style: none;
+    }
+    .job-list ul li {
+      padding: 10px 0;
+      border-bottom: 1px solid #ccc;
+    }
+
+    /* Contact */
+    .contact {
+      background: #fce4ec;
+    }
+    .contact form {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+    }
+    .contact input, .contact textarea {
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .contact button {
+      padding: 10px;
+      background: #d81b60;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .contact button:hover {
+      background: #ad1457;
+    }
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
+
+    .logo-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .navbar img {
+        height: 40px;
+    }
+
+    .logo-text {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #00d8ff; /* React-like cyan */
+        letter-spacing: 1px;
+        transition: text-shadow 0.3s ease, color 0.3s ease;
+    }
+
+    .logo-text:hover {
+        color: #80eaff;
+        text-shadow: 0 0 8px #00d8ff, 0 0 16px #00d8ff, 0 0 24px #00d8ff;
+        cursor: pointer;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <div class="navbar">
+  <div class="logo-container">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg" alt="Logo">
+    <span class="logo-text">React.ion</span>
+  </div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#career">Career</a></li>
+    <li><a href="#contact">Contact Us</a></li>
+  </ul>
+</div>
+
+  <!-- Home -->
+  <div id="home" class="container">
+    <div class="login-box">
+      <h2>Welcome</h2>
+      <form>
+        <input type="text" placeholder="Username" required>
+        <input type="password" placeholder="Password" required>
+        <div class="remember">
+          <label><input type="checkbox"> Remember Me</label>
+          <a href="#">Forgot Password?</a>
+        </div>
+        <button type="submit">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="services" class="services">
+    <h2>Our Services</h2>
+    <div class="card-container">
+      <div class="card">🌐 Web Development</div>
+      <div class="card">📱 Mobile App Development</div>
+      <div class="card">☁️ Cloud Solutions</div>
+      <div class="card">🔒 Cyber Security</div>
+    </div>
+  </section>
+
+  <!-- Products -->
+    <section id="products" class="products">
+    <h2>Our Products</h2>
+    <div class="grid">
+        <div class="product">⚡ Framework Toolkit</div>
+        <div class="product">📱 Mobile App Builder</div>
+        <div class="product">☁️ Cloud Dashboard</div>
+        <div class="product">🔒 Security Suite</div>
+    </div>
+    </section>
+
+  <!-- Career -->
+  <section id="career" class="career">
+    <h2>Career Opportunities</h2>
+    <div class="job-list">
+      <ul>
+        <li>Software Engineer – 2 years experience</li>
+        <li>UI/UX Designer – 1 year experience</li>
+        <li>Cloud Architect – 3+ years experience</li>
+        <li>Internships – Open for freshers</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="4" placeholder="Your Message"></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+</body>
+</html>
